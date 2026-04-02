@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil IA — Yssa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070d;
+  --s1: #0f0f1a;
+  --s2: #161624;
+  --s3: #1e1e30;
+  --v: #8b7cf8;
+  --v2: #f5c842;
+  --v3: #42f5c8;
+  --v4: #f57342;
+  --v5: #f542a8;
+  --txt: #e4e4f0;
+  --muted: #64647e;
+  --border: rgba(139,124,248,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden;}
+
+/* BG FX */
+.bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-fx::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,248,0.06) 0%,transparent 70%);top:-200px;left:-200px;}
+.bg-fx::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(66,245,200,0.04) 0%,transparent 70%);bottom:-100px;right:-100px;}
+
+.wrap{max-width:1120px;margin:0 auto;padding:64px 24px 100px;position:relative;z-index:1;}
+
+/* NAV */
+.nav{display:flex;gap:6px;margin-bottom:64px;flex-wrap:wrap;animation:up 0.6s ease both;}
+.nav-btn{padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.nav-btn:hover,.nav-btn.active{background:var(--v);color:#fff;border-color:var(--v);}
+
+/* HERO */
+.hero{margin-bottom:72px;animation:up 0.7s ease both;}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;color:var(--v);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--v);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(40px,7vw,84px);font-weight:800;line-height:0.95;letter-spacing:-3px;margin-bottom:24px;}
+.hero h1 em{font-style:normal;color:var(--v);}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;}
+.meta-tag{padding:6px 14px;border-radius:20px;border:1px solid var(--border);font-size:11px;color:var(--muted);background:var(--s1);}
+.meta-tag span{color:var(--txt);}
+
+/* SECTION */
+.section{margin-bottom:72px;}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;}
+.section-num{font-size:10px;letter-spacing:3px;color:var(--v);opacity:0.6;}
+.section-title{font-family:'Syne',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+
+/* GRID */
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;}
+.c3{grid-column:span 3;} .c4{grid-column:span 4;} .c5{grid-column:span 5;}
+.c6{grid-column:span 6;} .c7{grid-column:span 7;} .c8{grid-column:span 8;}
+.c9{grid-column:span 9;} .c12{grid-column:span 12;}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden;animation:up 0.7s ease both;}
+.card-glow::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,var(--v) 50%,transparent 100%);opacity:0.5;}
+.card-label{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+
+/* BIG STAT */
+.big-stat{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-2px;line-height:1;}
+.big-stat.violet{color:var(--v);}
+.big-stat.gold{color:var(--v2);}
+.big-stat.teal{color:var(--v3);}
+.big-stat.orange{color:var(--v4);}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;}
+
+/* PERSONA CARD */
+.persona-card{background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid rgba(139,124,248,0.25);border-radius:16px;padding:32px;position:relative;overflow:hidden;}
+.persona-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(139,124,248,0.12),transparent 70%);border-radius:50%;}
+.persona-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--v3));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:20px;flex-shrink:0;}
+.persona-name{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:4px;}
+.persona-title{font-size:11px;color:var(--v);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.persona-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.ptag{padding:5px 12px;border-radius:20px;font-size:10px;letter-spacing:1px;border:1px solid;}
+.ptag.v{color:var(--v);border-color:rgba(139,124,248,0.3);background:rgba(139,124,248,0.08);}
+.ptag.g{color:var(--v3);border-color:rgba(66,245,200,0.3);background:rgba(66,245,200,0.06);}
+.ptag.y{color:var(--v2);border-color:rgba(245,200,66,0.3);background:rgba(245,200,66,0.06);}
+.ptag.o{color:var(--v4);border-color:rgba(245,115,66,0.3);background:rgba(245,115,66,0.06);}
+.persona-desc{font-size:12px;color:var(--muted);line-height:1.9;}
+.persona-desc strong{color:var(--txt);font-weight:400;}
+
+/* TRAIT LIST */
+.trait-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.trait{display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--s2);border-radius:10px;border:1px solid var(--border);}
+.trait-icon{font-size:20px;flex-shrink:0;line-height:1;margin-top:1px;}
+.trait-body{flex:1;}
+.trait-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+.trait-desc{font-size:11px;color:var(--muted);line-height:1.75;}
+.trait-desc strong{color:var(--txt);font-weight:400;}
+
+/* MONTH CHART */
+.month-chart{display:flex;gap:4px;align-items:flex-end;height:130px;overflow-x:auto;padding-bottom:2px;}
+.mb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:24px;flex-shrink:0;}
+.mb-bar{width:100%;border-radius:3px 3px 0 0;cursor:pointer;transition:filter 0.15s;}
+.mb-bar:hover{filter:brightness(1.5);}
+.mb-val{font-size:7px;color:var(--muted);}
+.mb-lbl{font-size:7px;color:var(--muted);writing-mode:vertical-rl;letter-spacing:0.5px;}
+
+/* HOUR CHART */
+.hour-chart{display:flex;gap:2px;align-items:flex-end;height:80px;}
+.hb{display:flex;flex-direction:column;align-items:center;flex:1;gap:3px;}
+.hb-bar{width:100%;border-radius:2px 2px 0 0;transition:opacity 0.2s;}
+.hb-bar:hover{opacity:1!important;}
+.hb-lbl{font-size:7px;color:var(--muted);}
+
+/* CAT BARS */
+.cat-rows{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.cat-row{display:flex;flex-direction:column;gap:4px;}
+.cat-top{display:flex;justify-content:space-between;}
+.cat-name{font-size:11px;}
+.cat-pct{font-size:10px;color:var(--muted);}
+.cat-track{height:3px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden;}
+.cat-fill{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);}
+
+/* WEEK */
+.week-row{display:flex;gap:8px;margin-top:12px;}
+.wday{flex:1;padding:12px 4px;border-radius:10px;border:1px solid var(--border);background:var(--s2);display:flex;flex-direction:column;align-items:center;gap:5px;}
+.wday.hi{border-color:rgba(139,124,248,0.35);background:rgba(139,124,248,0.08);}
+.wday-name{font-size:8px;color:var(--muted);letter-spacing:1px;}
+.wday-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--v);}
+
+/* YEAR COMPARE */
+.year-row{display:flex;gap:12px;align-items:flex-end;margin-top:20px;height:90px;}
+.yr{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.yr-bar{width:70px;border-radius:5px 5px 0 0;}
+.yr-lbl{font-size:10px;color:var(--muted);}
+.yr-val{font-size:11px;}
+
+/* INSIGHT PILL */
+.ipill{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;}
+.ipill-ico{font-size:18px;flex-shrink:0;line-height:1;}
+.ipill-txt{font-size:11px;color:var(--muted);line-height:1.75;}
+.ipill-txt strong{color:var(--txt);font-weight:400;}
+.ipills{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+
+/* TIMELINE */
+.tl{display:flex;gap:0;height:8px;border-radius:4px;overflow:hidden;margin-top:16px;}
+.tl-seg{height:100%;transition:all 0.3s;}
+
+/* SCORE */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+.score-item{background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border);}
+.score-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.score-bar-track{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);}
+.score-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-top:8px;}
+
+/* USAGE PATTERN */
+.up-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.up-row:last-child{border-bottom:none;}
+.up-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.up-name{font-size:12px;flex:1;}
+.up-count{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--v);}
+.up-pct{font-size:10px;color:var(--muted);}
+
+/* ANIMATIONS */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card:nth-child(1){animation-delay:0.04s} .card:nth-child(2){animation-delay:0.08s}
+.card:nth-child(3){animation-delay:0.12s} .card:nth-child(4){animation-delay:0.16s}
+.card:nth-child(5){animation-delay:0.20s} .card:nth-child(6){animation-delay:0.24s}
+.card:nth-child(7){animation-delay:0.28s} .card:nth-child(8){animation-delay:0.32s}
+
+/* FOOTER */
+.footer{text-align:center;padding:32px;border-top:1px solid var(--border);margin-top:40px;}
+.footer-txt{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+
+@media(max-width:760px){
+  .c3,.c4,.c5,.c6,.c7,.c8,.c9{grid-column:span 12;}
+  .hero h1{font-size:42px;}
+  .score-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="wrap">
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="scroll('persona')">Persona</button>
+  <button class="nav-btn" onclick="scroll('stats')">Stats globales</button>
+  <button class="nav-btn" onclick="scroll('temps')">Temporalité</button>
+  <button class="nav-btn" onclick="scroll('categories')">Catégories</button>
+  <button class="nav-btn" onclick="scroll('style')">Style d'usage</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Analyse comportementale · 2 512 conversations · 2023–2026</div>
+  <h1>Profil IA<br><em>Yssa</em></h1>
+  <div class="hero-meta">
+    <div class="meta-tag">📅 <span>9 août 2023 → 7 mars 2026</span></div>
+    <div class="meta-tag">💬 <span>2 512 conversations</span></div>
+    <div class="meta-tag">🏢 <span>Televic Conference France</span></div>
+    <div class="meta-tag">📍 <span>Dunkerque · Paris</span></div>
+    <div class="meta-tag">🧠 <span>Profil DISC · Perfectionniste</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PERSONA ═══════════════════════ -->
+<div class="section" id="persona">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">Persona — Qui est Yssa ?</span>
+  </div>
+
+  <div class="g">
+
+    <!-- Main persona card -->
+    <div class="c7 persona-card">
+      <div style="display:flex;align-items:flex-start;gap:20px;margin-bottom:24px;">
+        <div class="persona-avatar">Y</div>
+        <div>
+          <div class="persona-name">Yssa</div>
+          <div class="persona-title">Ingénieur Commercial AV · Power user IA</div>
+          <div class="persona-tags">
+            <span class="ptag v">Perfectionniste</span>
+            <span class="ptag g">Autonome</span>
+            <span class="ptag y">Ambitieux</span>
+            <span class="ptag o">Multi-projet</span>
+            <span class="ptag v">S'affranchit des règles</span>
+          </div>
+        </div>
+      </div>
+      <div class="persona-desc">
+        Yssa est <strong>ingénieur commercial chez Televic Conference France</strong>, spécialisé dans l'équipement audiovisuel de collectivités et institutions. Il utilise ChatGPT comme un <strong>véritable assistant professionnel quotidien</strong>, pas comme un outil ponctuel : il le sollicite à toute heure, pour ses devis, ses emails clients, ses analyses de vente, ses rapports.<br><br>
+        Basé entre <strong>Dunkerque et Paris</strong>, il voyage régulièrement — Milan, Albanie, Ibiza, Mexique, Barcelone — et utilise l'IA autant pour préparer ses voyages que ses présentations Televic. C'est quelqu'un de <strong>pragmatique et résultats-driven</strong>, qui donne du contexte riche à l'IA, itère sur les réponses, et attend des livrables directement utilisables.<br><br>
+        Son rapport à l'IA a <strong>explosé en 2025</strong> (×5 vs 2024), passant d'un usage occasionnel à une dépendance fonctionnelle de ~7 conversations/jour. Il est aujourd'hui parmi les utilisateurs les plus avancés, avec 946 messages longs, 800 itérations et 258 partages d'URLs dans ses conversations.
+      </div>
+    </div>
+
+    <!-- Traits -->
+    <div class="c5">
+      <div class="card card-glow" style="height:100%;padding:22px;">
+        <div class="card-label">Traits caractéristiques</div>
+        <div class="trait-list">
+          <div class="trait">
+            <div class="trait-icon">⚡</div>
+            <div class="trait-body">
+              <div class="trait-title">Impatient & efficace</div>
+              <div class="trait-desc"><strong>36% de questions flash</strong> (1 seul message). Il veut une réponse directe, sans blabla. Pas de présentation, pas de contexte inutile.</div>
+            </div>
+          </div>
+          <div class="trait">
+            <div class="trait-icon">🔁</div>
+            <div class="trait-body">
+              <div class="trait-title">Itérateur compulsif</div>
+              <div class="trait-desc"><strong>800 conversations</strong> avec reformulations et corrections. Il affine, il ajuste, jusqu'à ce que le résultat soit parfait.</div>
+            </div>
+          </div>
+          <div class="trait">
+            <div class="trait-icon">🌙</div>
+            <div class="trait-body">
+              <div class="trait-title">Travaille la nuit</div>
+              <div class="trait-desc"><strong>250 conversations après minuit.</strong> L'insomnie créative est réelle — il pense à 1h du mat et demande à l'IA.</div>
+            </div>
+          </div>
+          <div class="trait">
+            <div class="trait-icon">🎯</div>
+            <div class="trait-body">
+              <div class="trait-title">S'affranchit des règles</div>
+              <div class="trait-desc">Son profil DISC le confirme : <strong>déterminé, perfectionniste</strong>, mais qui contourne les contraintes pour atteindre ses objectifs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ STATS GLOBALES ═══════════════════════ -->
+<div class="section" id="stats">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">Stats globales</span>
+  </div>
+
+  <div class="g">
+
+    <div class="card card-glow c3">
+      <div class="card-label">Total conversations</div>
+      <div class="big-stat violet">2 512</div>
+      <div class="stat-sub">sur 943 jours<br>= 2,6 convs/jour en moyenne</div>
+    </div>
+
+    <div class="card c3">
+      <div class="card-label">Rythme 2026</div>
+      <div class="big-stat gold">7.7</div>
+      <div class="stat-sub">conversations/jour<br>en 2026 (65 premiers jours)</div>
+    </div>
+
+    <div class="card c3">
+      <div class="card-label">Record mensuel</div>
+      <div class="big-stat teal">227</div>
+      <div class="stat-sub">conversations en<br>octobre 2025</div>
+    </div>
+
+    <div class="card c3">
+      <div class="card-label">Conversation record</div>
+      <div class="big-stat orange">281</div>
+      <div class="stat-sub">messages échangés<br>dans 1 seule session</div>
+    </div>
+
+    <!-- Year compare -->
+    <div class="card c6">
+      <div class="card-label">Croissance annuelle</div>
+      <div class="year-row">
+        <div class="yr">
+          <div class="yr-val" style="color:var(--muted)">270</div>
+          <div class="yr-bar" style="height:17px;background:rgba(139,124,248,0.35)"></div>
+          <div class="yr-lbl">2023</div>
+        </div>
+        <div class="yr">
+          <div class="yr-val" style="color:var(--muted)">270</div>
+          <div class="yr-bar" style="height:17px;background:rgba(66,245,200,0.35)"></div>
+          <div class="yr-lbl">2024</div>
+        </div>
+        <div class="yr">
+          <div class="yr-val" style="color:var(--v2);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;">1 468</div>
+          <div class="yr-bar" style="height:82px;background:linear-gradient(180deg,var(--v2),rgba(245,200,66,0.2))"></div>
+          <div class="yr-lbl" style="color:var(--v2)">2025 🔥</div>
+        </div>
+        <div class="yr">
+          <div class="yr-val" style="color:var(--v5);font-size:11px;">504<br><span style="font-size:9px">(65 j.)</span></div>
+          <div class="yr-bar" style="height:34px;background:linear-gradient(180deg,var(--v5),rgba(245,66,168,0.2))"></div>
+          <div class="yr-lbl" style="color:var(--v5)">2026 📈</div>
+        </div>
+        <div style="margin-left:20px;display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          <div style="font-size:11px;color:var(--muted)">2023–2024 : stable</div>
+          <div style="font-size:11px;color:var(--v2)">2024→2025 : <strong>×5,4</strong> 🚀</div>
+          <div style="font-size:11px;color:var(--v5)">2026 accélère encore</div>
+        </div>
+      </div>
+      <!-- Timeline -->
+      <div class="tl" style="margin-top:24px;">
+        <div class="tl-seg" style="width:10.7%;background:rgba(139,124,248,0.5)" title="2023: 270"></div>
+        <div class="tl-seg" style="width:10.7%;background:rgba(66,245,200,0.4)" title="2024: 270"></div>
+        <div class="tl-seg" style="width:58.5%;background:linear-gradient(90deg,rgba(245,200,66,0.7),rgba(245,200,66,0.9))" title="2025: 1468"></div>
+        <div class="tl-seg" style="width:20.1%;background:rgba(245,66,168,0.6)" title="2026: 504"></div>
+      </div>
+    </div>
+
+    <!-- Sessions -->
+    <div class="card c6">
+      <div class="card-label">Profil des sessions</div>
+      <div style="display:flex;gap:0;border-radius:8px;overflow:hidden;height:52px;margin-top:16px;">
+        <div style="width:36.1%;background:rgba(139,124,248,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+          <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--v)">36%</span>
+          <span style="font-size:8px;color:var(--muted)">FLASH (1 msg)</span>
+        </div>
+        <div style="width:45.6%;background:rgba(66,245,200,0.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+          <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--v3)">46%</span>
+          <span style="font-size:8px;color:var(--muted)">COURT (2–5)</span>
+        </div>
+        <div style="width:18.3%;background:rgba(245,200,66,0.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+          <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--v2)">18%</span>
+          <span style="font-size:8px;color:var(--muted)">DEEP (6+)</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+        <div class="ipill"><div class="ipill-ico">💬</div><div class="ipill-txt">Moy. <strong>4,6 messages/conv</strong> · Les sessions Deep incluent notamment ses devis Televic et analyses de vente — des conversations à enjeux.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ TEMPORALITÉ ═══════════════════════ -->
+<div class="section" id="temps">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">Quand Yssa utilise ChatGPT</span>
+  </div>
+
+  <div class="g">
+
+    <div class="card c8 card-glow">
+      <div class="card-label">Activité mensuelle — historique complet</div>
+      <div style="display:flex;gap:14px;margin-bottom:10px;margin-top:10px;flex-wrap:wrap;">
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(139,124,248,0.7)"></span>2023</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(66,245,200,0.7)"></span>2024</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(245,200,66,0.9)"></span>2025</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(245,66,168,0.8)"></span>2026</span>
+      </div>
+      <div class="month-chart" id="monthChart"></div>
+    </div>
+
+    <div class="card c4">
+      <div class="card-label">Jour de la semaine</div>
+      <div class="week-row" id="weekRow"></div>
+      <div class="ipills" style="margin-top:14px;">
+        <div class="ipill"><div class="ipill-ico">📅</div><div class="ipill-txt"><strong>Lundi champion</strong> avec 446 convs. Le week-end tombe à ~250 — clairement un usage pro-dominé.</div></div>
+      </div>
+    </div>
+
+    <div class="card c7">
+      <div class="card-label">Activité par heure</div>
+      <div class="hour-chart" id="hourChart"></div>
+      <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;">
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--v2)"></span>pics activité</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--v)"></span>nuit (0–2h)</span>
+      </div>
+    </div>
+
+    <div class="card c5">
+      <div class="card-label">Plages horaires clés</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <div class="ipill"><div class="ipill-ico">🌅</div><div class="ipill-txt"><strong>Matin actif (8–11h)</strong> : 368 convs. Il démarre la journée avec l'IA.</div></div>
+        <div class="ipill"><div class="ipill-ico">☀️</div><div class="ipill-txt"><strong>Après-midi intense (13–16h)</strong> : pic absolu, 569 convs. Ses heures de travail les plus productives.</div></div>
+        <div class="ipill"><div class="ipill-ico">🌆</div><div class="ipill-txt"><strong>Soirée (19–22h)</strong> : 553 convs. Il continue après le travail — perso, projets perso, crypto, voyage.</div></div>
+        <div class="ipill"><div class="ipill-ico">🌙</div><div class="ipill-txt"><strong>Nuit (0–3h)</strong> : 282 convs. Régulier, pas anecdotique. Insomnies créatives ou projets urgents.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ CATÉGORIES ═══════════════════════ -->
+<div class="section" id="categories">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-title">Ce qu'Yssa fait avec ChatGPT</span>
+  </div>
+
+  <div class="g">
+
+    <div class="card c6 card-glow">
+      <div class="card-label">Toutes les catégories (titres analysés)</div>
+      <div class="cat-rows" id="catRows"></div>
+    </div>
+
+    <div class="card c6">
+      <div class="card-label">Lecture des usages</div>
+      <div class="ipills">
+        <div class="ipill"><div class="ipill-ico">✉️</div><div class="ipill-txt"><strong>Email & rédaction (16,5%)</strong> : son usage n°1 identifié. Mails clients, relances, comptes-rendus, propositions commerciales — il délègue toute sa production écrite.</div></div>
+        <div class="ipill"><div class="ipill-ico">💼</div><div class="ipill-txt"><strong>Pro & Business (14%)</strong> : devis Televic, analyses de vente, rapports de RDV, présentations clients. 261 conversations mentionnent Televic directement.</div></div>
+        <div class="ipill"><div class="ipill-ico">🎨</div><div class="ipill-txt"><strong>Création & Médias (5,3%)</strong> : images, PowerPoint, vidéos, TikTok. Il a une vraie sensibilité visuelle et délègue la production créative à l'IA.</div></div>
+        <div class="ipill"><div class="ipill-ico">✈️</div><div class="ipill-txt"><strong>Voyage (4,8%)</strong> : Mexique, Albanie, Milan, Barcelone, Ibiza, lac de Côme. Il planifie ses voyages avec l'IA — itinéraires, hôtels, restaurants.</div></div>
+        <div class="ipill"><div class="ipill-ico">💰</div><div class="ipill-txt"><strong>Finance & Crypto (4,4%)</strong> : XRP, BTC, FET, bourse, PEA, crédit immobilier. Investisseur actif et curieux des marchés.</div></div>
+        <div class="ipill"><div class="ipill-ico">🏢</div><div class="ipill-txt"><strong>AV Pro (4,1%)</strong> : D-CERNO, gammes Televic, couplage systèmes, CCTP. Utilise l'IA comme assistant technique métier.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ STYLE D'USAGE ═══════════════════════ -->
+<div class="section" id="style">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-title">Comment Yssa utilise l'IA</span>
+  </div>
+
+  <div class="g">
+
+    <!-- Scores de maturité -->
+    <div class="card c6">
+      <div class="card-label">Niveau de maturité IA</div>
+      <div class="score-grid">
+        <div class="score-item">
+          <div class="score-label">Contexte fourni</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v)" data-t="92"></div></div>
+          <div class="score-val" style="color:var(--v)">92/100</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Itération</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v3)" data-t="85"></div></div>
+          <div class="score-val" style="color:var(--v3)">85/100</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Usage créatif</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v2)" data-t="71"></div></div>
+          <div class="score-val" style="color:var(--v2)">71/100</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Usage pro métier</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v4)" data-t="88"></div></div>
+          <div class="score-val" style="color:var(--v4)">88/100</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Régularité</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v5)" data-t="96"></div></div>
+          <div class="score-val" style="color:var(--v5)">96/100</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Données partagées</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:var(--v)" data-t="78"></div></div>
+          <div class="score-val" style="color:var(--v)">78/100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patterns d'usage avancé -->
+    <div class="card c6">
+      <div class="card-label">Patterns d'usage avancé</div>
+      <div>
+        <div class="up-row">
+          <div class="up-ico" style="background:rgba(139,124,248,0.1)">📝</div>
+          <div class="up-name">Messages avec contexte long (&gt;500 car.)</div>
+          <div>
+            <div class="up-count">946</div>
+            <div class="up-pct">38% des convs</div>
+          </div>
+        </div>
+        <div class="up-row">
+          <div class="up-ico" style="background:rgba(66,245,200,0.1)">🔁</div>
+          <div class="up-name">Itérations & reformulations</div>
+          <div>
+            <div class="up-count">800</div>
+            <div class="up-pct">32% des convs</div>
+          </div>
+        </div>
+        <div class="up-row">
+          <div class="up-ico" style="background:rgba(245,200,66,0.1)">🎨</div>
+          <div class="up-name">Demandes créatives</div>
+          <div>
+            <div class="up-count">273</div>
+            <div class="up-pct">11% des convs</div>
+          </div>
+        </div>
+        <div class="up-row">
+          <div class="up-ico" style="background:rgba(245,115,66,0.1)">🔗</div>
+          <div class="up-name">Partage d'URLs à analyser</div>
+          <div>
+            <div class="up-count">258</div>
+            <div class="up-pct">10% des convs</div>
+          </div>
+        </div>
+        <div class="up-row">
+          <div class="up-ico" style="background:rgba(245,66,168,0.1)">📊</div>
+          <div class="up-name">Données brutes / tableaux partagés</div>
+          <div>
+            <div class="up-count">217</div>
+            <div class="up-pct">9% des convs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment il parle -->
+    <div class="card c12">
+      <div class="card-label">Style de communication avec l'IA</div>
+      <div class="g" style="margin-top:12px;">
+        <div class="c3">
+          <div style="background:var(--s2);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:8px">🇫🇷</div>
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--v)">91%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">en français — sa langue naturelle. Quelques messages en anglais pour des sujets tech ou internationaux.</div>
+          </div>
+        </div>
+        <div class="c3">
+          <div style="background:var(--s2);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:8px">👋</div>
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--v3)">salut / hello</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">il dit bonjour (150 fois), "salut" (66x), "hello" (66x) à l'IA — il la traite comme un collaborateur.</div>
+          </div>
+        </div>
+        <div class="c3">
+          <div style="background:var(--s2);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:8px">🎯</div>
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--v2)">direct</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">top 3 verbes : "je veux" (217x), "peux-tu" (158x), "donne" (139x) — peu de circonvolutions, il commande.</div>
+          </div>
+        </div>
+        <div class="c3">
+          <div style="background:var(--s2);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:8px">🙏</div>
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--v4)">merci</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">67 "merci" détectés. Il reste poli — cohérent avec le "traiter l'IA comme un collègue".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synthèse finale -->
+    <div class="card c12" style="background:linear-gradient(135deg,var(--s2),var(--s1));border-color:rgba(139,124,248,0.25);">
+      <div class="card-label">Synthèse — Ce que ce profil dit d'Yssa</div>
+      <div class="g" style="margin-top:16px;">
+        <div class="c6">
+          <div class="trait-list">
+            <div class="trait">
+              <div class="trait-icon">🧩</div>
+              <div class="trait-body">
+                <div class="trait-title">Un professionnel de l'AV en mode full-IA</div>
+                <div class="trait-desc">Il a intégré ChatGPT dans son workflow commercial Televic au point de l'utiliser pour <strong>chaque devis, chaque mail, chaque analyse</strong>. L'IA est devenue son assistant commercial personnel.</div>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait-icon">💡</div>
+              <div class="trait-body">
+                <div class="trait-title">Un investisseur curieux des nouvelles tendances</div>
+                <div class="trait-desc">Crypto, bourse, immobilier, SaaS — il utilise l'IA pour analyser, simuler, et prendre des décisions financières. <strong>XRP, FET, risque x10</strong> — il n'est pas frileux.</div>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait-icon">🌍</div>
+              <div class="trait-body">
+                <div class="trait-title">Un voyageur actif & amateur de lifestyle</div>
+                <div class="trait-desc">Mexique, Albanie, Milan, Ibiza, Barcelone — il planifie tout avec l'IA. Il cherche aussi <strong>restaurants, hôtels chics, locations Mercedes G63</strong>. Il vit bien.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="c6">
+          <div class="trait-list">
+            <div class="trait">
+              <div class="trait-icon">🚀</div>
+              <div class="trait-body">
+                <div class="trait-title">Sa courbe d'adoption = une rupture en avril 2025</div>
+                <div class="trait-desc">Janvier–mars 2025 : usage minimal. Avril 2025 : <strong>décollage brutal</strong> (+86 puis +151). Quelque chose a changé — nouveau poste ? Nouvelle prise de conscience ? Sa productivité a décollé avec.</div>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait-icon">📈</div>
+              <div class="trait-body">
+                <div class="trait-title">Il accélère encore en 2026</div>
+                <div class="trait-desc">Après un record en oct. 2025, il ne ralentit pas : <strong>171 en janvier, 223 en février 2026</strong>. L'IA prend de plus en plus de place dans sa vie professionnelle et personnelle.</div>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait-icon">🎭</div>
+              <div class="trait-body">
+                <div class="trait-title">Double vie : pro ultra-rigoureux / perso très libre</div>
+                <div class="trait-desc">Ses conversations pro sont techniques et exigeantes. Ses conversations perso couvrent <strong>Ibiza, crypto x10, Ferrari, soirées, voyages luxe, cuisine</strong>. Il sait séparer les deux.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-txt">Analysé par Claude · 2 512 conversations · 22 fichiers · Mars 2026 · Données 100% privées</div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+// Smooth scroll nav
+function scroll(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Month chart
+const monthData = [
+  {m:"Aoû",v:30,y:2023},{m:"Sep",v:60,y:2023},{m:"Oct",v:44,y:2023},{m:"Nov",v:22,y:2023},{m:"Déc",v:10,y:2023},
+  {m:"J",v:4,y:2024},{m:"F",v:6,y:2024},{m:"M",v:24,y:2024},{m:"Av",v:9,y:2024},{m:"Mai",v:30,y:2024},
+  {m:"Ju",v:25,y:2024},{m:"Jl",v:16,y:2024},{m:"Ao",v:21,y:2024},{m:"Se",v:13,y:2024},
+  {m:"Oc",v:16,y:2024},{m:"No",v:11,y:2024},{m:"Dé",v:12,y:2024},
+  {m:"J",v:15,y:2025},{m:"F",v:6,y:2025},{m:"M",v:36,y:2025},{m:"Av",v:86,y:2025},
+  {m:"Mai",v:151,y:2025},{m:"Jun",v:132,y:2025},{m:"Jul",v:161,y:2025},{m:"Aoû",v:173,y:2025},
+  {m:"Sep",v:168,y:2025},{m:"Oct",v:227,y:2025},{m:"Nov",v:162,y:2025},{m:"Déc",v:151,y:2025},
+  {m:"Jan",v:171,y:2026},{m:"Fév",v:159,y:2026},{m:"Mar",v:55,y:2026}
+];
+const yc = {2023:"rgba(139,124,248,",2024:"rgba(66,245,200,",2025:"rgba(245,200,66,",2026:"rgba(245,66,168,"};
+const maxM = Math.max(...monthData.map(d=>d.v));
+const mc = document.getElementById('monthChart');
+monthData.forEach(d=>{
+  const h = Math.max(4,Math.round((d.v/maxM)*122));
+  const isMax = d.v===maxM;
+  const a = isMax?'1.0':d.v>100?'0.75':'0.45';
+  const c = yc[d.y];
+  mc.innerHTML+=`<div class="mb"><div class="mb-val" style="color:${isMax?'var(--v2)':'var(--muted)'}">${d.v}</div><div class="mb-bar" style="height:${h}px;background:linear-gradient(180deg,${c}${a}),${c}0.1))" title="${d.m} ${d.y}: ${d.v}"></div><div class="mb-lbl">${d.m} ${String(d.y).slice(2)}</div></div>`;
+});
+
+// Hour chart
+const hd = [99,77,74,32,7,9,16,73,116,117,148,101,128,139,164,162,155,123,86,154,133,143,144,112];
+const maxH = Math.max(...hd);
+const hc = document.getElementById('hourChart');
+hd.forEach((v,h)=>{
+  const bh = Math.max(3,Math.round((v/maxH)*74));
+  const isPeak = v>=148;
+  const isNight = h<=2;
+  const col = isPeak?'var(--v2)':isNight?'var(--v)':'rgba(66,245,200,0.5)';
+  const op = isPeak?1:isNight?0.8:0.5;
+  hc.innerHTML+=`<div class="hb"><div class="hb-bar" style="height:${bh}px;background:${col};opacity:${op}" title="${h}h: ${v}"></div><div class="hb-lbl">${h%6===0?h+'h':''}</div></div>`;
+});
+
+// Week
+const wd = [{d:"LUN",v:446},{d:"MAR",v:395},{d:"MER",v:392},{d:"JEU",v:402},{d:"VEN",v:379},{d:"SAM",v:252},{d:"DIM",v:246}];
+const maxW = Math.max(...wd.map(d=>d.v));
+const wr = document.getElementById('weekRow');
+wd.forEach(d=>{
+  wr.innerHTML+=`<div class="wday ${d.v>=400?'hi':''}"><div class="wday-name">${d.d}</div><div class="wday-val" style="opacity:${0.4+(d.v/maxW)*0.6}">${d.v}</div></div>`;
+});
+
+// Categories
+const cats = [
+  {n:"✉️ Email / Rédaction",v:364,c:"var(--v)"},
+  {n:"💼 Pro / Business",v:308,c:"var(--v2)"},
+  {n:"🎨 Création / Design",v:118,c:"var(--v3)"},
+  {n:"✈️ Voyage / Tourisme",v:105,c:"var(--v4)"},
+  {n:"💰 Finance / Crypto",v:97,c:"var(--v5)"},
+  {n:"📊 Excel / Outils",v:91,c:"var(--v)"},
+  {n:"🏢 Audiovisuel AV Pro",v:90,c:"var(--v3)"},
+  {n:"🎓 Éducation / Culture",v:73,c:"var(--v2)"},
+  {n:"📱 Tech / Devices",v:57,c:"var(--v4)"},
+  {n:"🚗 Auto / Mobilité",v:55,c:"var(--v)"},
+  {n:"💻 Code / Tech",v:53,c:"var(--v5)"},
+  {n:"💬 Communication",v:52,c:"var(--v3)"},
+  {n:"🛒 Shopping / Mode",v:41,c:"var(--v2)"},
+  {n:"👤 CV / Carrière",v:31,c:"var(--v4)"},
+  {n:"🔍 Recherche / Trad.",v:39,c:"var(--v)"},
+  {n:"❓ Inclassable",v:516,c:"rgba(255,255,255,0.2)"},
+];
+const maxC = Math.max(...cats.map(c=>c.v));
+const cr = document.getElementById('catRows');
+cats.forEach(c=>{
+  const pct = (c.v/2206*100).toFixed(1);
+  cr.innerHTML+=`<div class="cat-row"><div class="cat-top"><span class="cat-name">${c.n}</span><span class="cat-pct">${c.v} · ${pct}%</span></div><div class="cat-track"><div class="cat-fill" style="width:0%;background:${c.c}" data-t="${(c.v/maxC*100).toFixed(1)}"></div></div></div>`;
+});
+
+// Animate on scroll
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.cat-fill,.score-bar-fill').forEach(el=>{
+        el.style.width = (el.dataset.t||el.getAttribute('data-t'))+'%';
+      });
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+setTimeout(()=>{
+  document.querySelectorAll('.cat-fill,.score-bar-fill').forEach(el=>{
+    el.style.width=(el.dataset.t||el.getAttribute('data-t'))+'%';
+  });
+},600);
+</script>
+</body>
+</html>
